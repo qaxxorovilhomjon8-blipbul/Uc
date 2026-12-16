@@ -15,19 +15,23 @@
   #app { position: relative; z-index: 1; padding: 16px 16px 40px; }
   h2 { text-align: center; margin: 12px 0 4px; font-size: 26px;
        text-shadow: 0 2px 10px rgba(0,0,0,.6); }
-  .sub { text-align: center; margin-bottom: 18px; opacity: .9;
+  .sub { text-align: center; margin-bottom: 18px; opacity: .95;
          text-shadow: 0 2px 8px rgba(0,0,0,.6); }
   input { width: 100%; padding: 14px; border-radius: 12px; border: 0;
-          font-size: 16px; margin-bottom: 16px; }
+          font-size: 16px; margin-bottom: 16px; position: sticky; top: 8px;
+          z-index: 3; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
   .item { display: flex; justify-content: space-between; align-items: center;
-          padding: 14px; margin-bottom: 12px; border-radius: 14px;
-          background: rgba(10, 25, 55, .6); backdrop-filter: blur(6px);
+          padding: 12px 14px; margin-bottom: 10px; border-radius: 14px;
+          background: rgba(10, 25, 55, .65); backdrop-filter: blur(6px);
           border: 1px solid rgba(255,255,255,.2); }
   .item b { font-size: 18px; }
   .price { color: #ffd166; margin-top: 2px; }
   button.buy { padding: 10px 16px; border: 0; border-radius: 10px; font-size: 16px;
                font-weight: bold; color: #fff;
                background: linear-gradient(135deg, #e63946, #b5179e); }
+  .contacts { display: flex; gap: 10px; margin-top: 20px; }
+  .contacts button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3);
+                     background: rgba(10, 25, 55, .65); color: #fff; font-size: 15px; }
   #music { position: fixed; top: 12px; right: 12px; z-index: 10; width: 44px; height: 44px;
            border-radius: 50%; border: 1px solid rgba(255,255,255,.3); font-size: 22px;
            background: rgba(10, 25, 55, .6); color: #fff; padding: 0; }
@@ -81,10 +85,14 @@
 <button id="music" aria-label="Musiqa">🔕</button>
 
 <div id="app">
-  <h2>🎄 UC do'koni ❄️</h2>
-  <div class="sub">Yangi yil muborak! 🎅</div>
+  <h2>⚡ N1 UC SERVICE ⚡</h2>
+  <div class="sub">Ahmadjon uc 24/7 ✅ 🎄</div>
   <input id="pid" type="number" placeholder="PUBG ID raqamingiz">
   <div id="list"></div>
+  <div class="contacts">
+    <button onclick="tg.openTelegramLink('https://t.me/uzbek_777_01')">🧑‍💻 Admin</button>
+    <button onclick="tg.openTelegramLink('https://t.me/krezvoid')">📢 Kanal</button>
+  </div>
 </div>
 
 <script>
@@ -93,18 +101,45 @@
   tg.expand();
 
   const items = [
-    { n: "60 UC", p: 12000 },
-    { n: "325 UC", p: 60000 },
-    { n: "660 UC", p: 120000 },
-    { n: "1800 UC", p: 300000 }
+    { n: "10 UC", p: 3000 },
+    { n: "30 UC", p: 7000 },
+    { n: "60 UC", p: 13000 },
+    { n: "120 UC", p: 26000 },
+    { n: "180 UC", p: 37000 },
+    { n: "240 UC", p: 49000 },
+    { n: "325 UC", p: 61000 },
+    { n: "355 UC", p: 68000 },
+    { n: "385 UC", p: 74000 },
+    { n: "445 UC", p: 86000 },
+    { n: "505 UC", p: 97000 },
+    { n: "560 UC", p: 110000 },
+    { n: "660 UC", p: 124000 },
+    { n: "720 UC", p: 137000 },
+    { n: "840 UC", p: 160000 },
+    { n: "900 UC", p: 172000 },
+    { n: "985 UC", p: 185000 },
+    { n: "1105 UC", p: 208000 },
+    { n: "1320 UC", p: 248000 },
+    { n: "1800 UC", p: 304000 },
+    { n: "2125 UC", p: 365000 },
+    { n: "2460 UC", p: 429000 },
+    { n: "2785 UC", p: 485000 },
+    { n: "3850 UC", p: 600000 },
+    { n: "4175 UC", p: 660000 },
+    { n: "4510 UC", p: 724000 },
+    { n: "5650 UC", p: 904000 },
+    { n: "8100 UC", p: 1187000 },
+    { n: "16200 UC", p: 2374000 }
   ];
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
 
   const list = document.getElementById("list");
   items.forEach((it, i) => {
     const d = document.createElement("div");
     d.className = "item";
     d.innerHTML = "<div><b>💎 " + it.n + "</b><div class='price'>" +
-                  it.p.toLocaleString() + " so'm</div></div>" +
+                  fmt(it.p) + " so'm</div></div>" +
                   "<button class='buy' onclick='buy(" + i + ")'>Sotib olish</button>";
     list.appendChild(d);
   });
@@ -113,6 +148,7 @@
     const id = document.getElementById("pid").value.trim();
     if (!/^[0-9]{5,15}$/.test(id)) {
       tg.showAlert("Avval PUBG ID raqamingizni to'g'ri kiriting");
+      window.scrollTo(0, 0);
       return;
     }
     tg.sendData(JSON.stringify({ n: items[i].n, p: items[i].p, id: id }));
@@ -126,7 +162,7 @@
   size();
   addEventListener("resize", size);
   const flakes = [];
-  for (let i = 0; i < 110; i++) {
+  for (let i = 0; i < 90; i++) {
     flakes.push({ x: Math.random() * W, y: Math.random() * H,
                   r: 1 + Math.random() * 3, s: 0.4 + Math.random() * 1.2,
                   a: Math.random() * 6.28 });
@@ -230,4 +266,4 @@
   });
 </script>
 </body>
-    </html>
+ </html>
