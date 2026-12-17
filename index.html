@@ -2,268 +2,255 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { min-height: 100vh; font-family: sans-serif; color: #fff;
-         background: linear-gradient(180deg, #08162e 0%, #17325f 50%, #2c5782 100%);
-         background-attachment: fixed; }
-  #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
-  #snow { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
-  #app { position: relative; z-index: 1; padding: 16px 16px 40px; }
-  h2 { text-align: center; margin: 12px 0 4px; font-size: 26px;
-       text-shadow: 0 2px 10px rgba(0,0,0,.6); }
-  .sub { text-align: center; margin-bottom: 18px; opacity: .95;
-         text-shadow: 0 2px 8px rgba(0,0,0,.6); }
-  input { width: 100%; padding: 14px; border-radius: 12px; border: 0;
-          font-size: 16px; margin-bottom: 16px; position: sticky; top: 8px;
-          z-index: 3; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
-  .item { display: flex; justify-content: space-between; align-items: center;
-          padding: 12px 14px; margin-bottom: 10px; border-radius: 14px;
-          background: rgba(10, 25, 55, .65); backdrop-filter: blur(6px);
-          border: 1px solid rgba(255,255,255,.2); }
-  .item b { font-size: 18px; }
-  .price { color: #ffd166; margin-top: 2px; }
-  button.buy { padding: 10px 16px; border: 0; border-radius: 10px; font-size: 16px;
-               font-weight: bold; color: #fff;
-               background: linear-gradient(135deg, #e63946, #b5179e); }
-  .contacts { display: flex; gap: 10px; margin-top: 20px; }
-  .contacts button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3);
-                     background: rgba(10, 25, 55, .65); color: #fff; font-size: 15px; }
-  #music { position: fixed; top: 12px; right: 12px; z-index: 10; width: 44px; height: 44px;
-           border-radius: 50%; border: 1px solid rgba(255,255,255,.3); font-size: 22px;
-           background: rgba(10, 25, 55, .6); color: #fff; padding: 0; }
+:root{--bg:#0b0f1e;--card:#141a30;--line:#262e4d;--mut:#8b93b5;--acc:#4f7cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(900px 500px at 50% -10%,#232f78 0%,#0b0f1e 65%) fixed;color:#fff;
+ font-family:sans-serif;padding:14px 14px 120px;min-height:100vh}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#4f7cff,#9b5cff);
+ display:grid;place-items:center;font-weight:bold;font-size:20px}
+.hi small{color:var(--mut);letter-spacing:1px;font-size:12px}
+.hi b{display:block;font-size:18px;text-transform:uppercase}
+.links{display:flex;gap:10px;margin-bottom:14px}
+.links button{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);
+ background:rgba(255,255,255,.05);color:#fff;font-size:15px}
+.banner{border-radius:22px;padding:20px;margin-bottom:18px;border:1px solid var(--line);
+ background:linear-gradient(135deg,#1d2a7a,#5b2a86)}
+.banner small{color:#9db4ff;letter-spacing:2px}
+.banner h2{margin:6px 0}
+.banner p{margin:0;opacity:.85}
+h3{text-align:center;color:#9db4ff;letter-spacing:2px;margin:6px 0 14px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{aspect-ratio:1/1.15;border-radius:22px;padding:8px;display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:center;text-align:center;border:1px solid var(--line)}
+.cat .em{font-size:44px;margin-bottom:auto;margin-top:8px}
+.cat b{font-size:13px}
+.cat small{font-size:10px;letter-spacing:1px;opacity:.8;margin-top:3px;background:rgba(0,0,0,.35);
+ padding:3px 7px;border-radius:8px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.head h2{margin:0;font-size:20px}
+.back{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+ background:var(--card);color:#fff;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center}
+.pk b{display:block;font-size:16px}
+.pk span{display:inline-block;margin-top:8px;background:#1d2a55;color:#8fb0ff;
+ border-radius:10px;padding:5px 8px;font-size:13px}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);
+ border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.ci small{color:var(--mut);display:block;margin-top:3px}
+.ci .x{border:0;background:#3a1f2b;color:#ff7b8a;border-radius:10px;width:36px;height:36px;font-size:16px}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin:16px 4px}
+.gold{color:#ffd166}
+.big{width:100%;padding:15px;border:0;border-radius:14px;font-size:17px;font-weight:bold;color:#fff;
+ background:linear-gradient(135deg,#4f7cff,#7b4dff)}
+.empty{text-align:center;color:var(--mut);padding:50px 0}
+nav{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:6px;padding:8px;
+ border-radius:26px;background:rgba(20,26,48,.95);border:1px solid var(--line);
+ padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20}
+.nv{flex:1;border:0;background:none;color:var(--mut);padding:10px 4px;border-radius:18px;
+ font-size:12px;position:relative}
+.nv i{display:block;font-style:normal;font-size:22px}
+.nv.on{background:linear-gradient(135deg,#4f7cff,#7b4dff);color:#fff}
+#bd{position:absolute;top:2px;right:18px;background:#ff4d6d;color:#fff;border-radius:10px;
+ font-size:11px;padding:1px 6px;display:none}
+#bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:30}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#121733;border-radius:24px 24px 0 0;
+ padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.sheet b{font-size:20px}
+.sheet input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);
+ background:#0b0f1e;color:#fff;font-size:16px;margin:14px 0}
+.row{display:flex;gap:10px}
+.row button{flex:1;padding:14px;border-radius:14px;border:0;font-size:15px;font-weight:bold;color:#fff}
+.b1{background:linear-gradient(135deg,#4f7cff,#7b4dff)}
+.b2{background:#232b4f}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1f7a4d;
+ color:#fff;padding:10px 18px;border-radius:14px;display:none;z-index:40}
 </style>
 </head>
 <body>
+<div id="main"></div>
 
-<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <g id="pine">
-      <rect x="-4" y="-12" width="8" height="14" fill="#4a2f1b"/>
-      <polygon points="-30,-10 0,-70 30,-10" fill="#0c4a34"/>
-      <polygon points="-24,-45 0,-100 24,-45" fill="#0e5a3f"/>
-      <polygon points="-17,-80 0,-125 17,-80" fill="#106a49"/>
-      <polygon points="0,-70 -12,-52 12,-52" fill="#eef6ff" opacity=".9"/>
-      <polygon points="0,-100 -10,-80 10,-80" fill="#eef6ff" opacity=".9"/>
-      <polygon points="0,-125 -8,-107 8,-107" fill="#eef6ff" opacity=".95"/>
-    </g>
-  </defs>
-  <g fill="#fff">
-    <circle cx="30" cy="50" r="1.5"/><circle cx="80" cy="120" r="1.2"/>
-    <circle cx="130" cy="40" r="1.8"/><circle cx="180" cy="95" r="1.2"/>
-    <circle cx="230" cy="30" r="1.5"/><circle cx="270" cy="140" r="1.2"/>
-    <circle cx="350" cy="30" r="1.6"/><circle cx="380" cy="170" r="1.2"/>
-    <circle cx="60" cy="220" r="1.3"/><circle cx="150" cy="190" r="1.5"/>
-    <circle cx="210" cy="250" r="1.2"/><circle cx="300" cy="230" r="1.6"/>
-    <circle cx="20" cy="330" r="1.2"/><circle cx="110" cy="300" r="1.4"/>
-    <circle cx="250" cy="340" r="1.2"/><circle cx="360" cy="320" r="1.5"/>
-    <circle cx="170" cy="400" r="1.2"/><circle cx="330" cy="420" r="1.3"/>
-  </g>
-  <circle cx="318" cy="95" r="48" fill="#fdf6d8" opacity=".12"/>
-  <circle cx="318" cy="95" r="28" fill="#fdf6d8"/>
-  <path d="M0 600 Q100 540 200 590 T400 570 V800 H0 Z" fill="#3c5c86"/>
-  <path d="M0 680 Q120 620 240 670 T400 650 V800 H0 Z" fill="#dbe9f7"/>
-  <g>
-    <rect x="165" y="650" width="64" height="42" fill="#5a3a2a"/>
-    <rect x="208" y="625" width="10" height="22" fill="#6b4532"/>
-    <polygon points="157,652 197,618 237,652" fill="#f4f9ff"/>
-    <rect x="174" y="662" width="13" height="13" fill="#ffd166"/>
-    <rect x="207" y="662" width="13" height="13" fill="#ffd166"/>
-    <rect x="193" y="668" width="12" height="24" fill="#3a2418"/>
-  </g>
-  <use href="#pine" x="40" y="705" />
-  <use href="#pine" x="100" y="725" transform="translate(100 725) scale(.7) translate(-100 -725)"/>
-  <use href="#pine" x="350" y="695" transform="translate(350 695) scale(1.15) translate(-350 -695)"/>
-  <use href="#pine" x="295" y="722" transform="translate(295 722) scale(.8) translate(-295 -722)"/>
-  <path d="M0 745 Q150 705 300 738 T400 728 V800 H0 Z" fill="#ffffff"/>
-</svg>
-
-<canvas id="snow"></canvas>
-<button id="music" aria-label="Musiqa">🔕</button>
-
-<div id="app">
-  <h2>⚡ N1 UC SERVICE ⚡</h2>
-  <div class="sub">Ahmadjon uc 24/7 ✅ 🎄</div>
-  <input id="pid" type="number" placeholder="PUBG ID raqamingiz">
-  <div id="list"></div>
-  <div class="contacts">
-    <button onclick="tg.openTelegramLink('https://t.me/uzbek_777_01')">🧑‍💻 Admin</button>
-    <button onclick="tg.openTelegramLink('https://t.me/krezvoid')">📢 Kanal</button>
+<div id="bg" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <b id="sn"></b>
+    <div id="sp" class="gold"></div>
+    <input id="tf">
+    <div class="row">
+      <button class="b2" onclick="addCart()">🛒 Savatga</button>
+      <button class="b1" onclick="buyNow()">⚡ Darhol to'lash</button>
+    </div>
   </div>
 </div>
 
+<div id="toast">Savatga qo'shildi ✅</div>
+
+<nav>
+  <button class="nv on" data-v="home" onclick="go('home')"><i>🏠</i>Asosiy</button>
+  <button class="nv" data-v="cart" onclick="go('cart')"><i>🛒</i>Savat<span id="bd">0</span></button>
+  <button class="nv" data-v="profile" onclick="go('profile')"><i>👤</i>Profil</button>
+</nav>
+
 <script>
-  const tg = Telegram.WebApp;
-  tg.ready();
-  tg.expand();
+const tg = Telegram.WebApp;
+tg.ready(); tg.expand();
+try { tg.setHeaderColor("#0b0f1e"); tg.setBackgroundColor("#0b0f1e"); } catch (e) {}
 
-  const items = [
-    { n: "10 UC", p: 3000 },
-    { n: "30 UC", p: 7000 },
-    { n: "60 UC", p: 13000 },
-    { n: "120 UC", p: 26000 },
-    { n: "180 UC", p: 37000 },
-    { n: "240 UC", p: 49000 },
-    { n: "325 UC", p: 61000 },
-    { n: "355 UC", p: 68000 },
-    { n: "385 UC", p: 74000 },
-    { n: "445 UC", p: 86000 },
-    { n: "505 UC", p: 97000 },
-    { n: "560 UC", p: 110000 },
-    { n: "660 UC", p: 124000 },
-    { n: "720 UC", p: 137000 },
-    { n: "840 UC", p: 160000 },
-    { n: "900 UC", p: 172000 },
-    { n: "985 UC", p: 185000 },
-    { n: "1105 UC", p: 208000 },
-    { n: "1320 UC", p: 248000 },
-    { n: "1800 UC", p: 304000 },
-    { n: "2125 UC", p: 365000 },
-    { n: "2460 UC", p: 429000 },
-    { n: "2785 UC", p: 485000 },
-    { n: "3850 UC", p: 600000 },
-    { n: "4175 UC", p: 660000 },
-    { n: "4510 UC", p: 724000 },
-    { n: "5650 UC", p: 904000 },
-    { n: "8100 UC", p: 1187000 },
-    { n: "16200 UC", p: 2374000 }
-  ];
+const U = (tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+const NAME = U.first_name || "Mijoz";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const $ = s => document.querySelector(s);
 
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+const UC = [[10,3000],[30,7000],[60,13000],[120,26000],[180,37000],[240,49000],[325,61000],
+  [355,68000],[385,74000],[445,86000],[505,97000],[560,110000],[660,124000],[720,137000],
+  [840,160000],[900,172000],[985,185000],[1105,208000],[1320,248000],[1800,304000],
+  [2125,365000],[2460,429000],[2785,485000],[3850,600000],[4175,660000],[4510,724000],
+  [5650,904000],[8100,1187000],[16200,2374000]];
+const STARS = [[50,12500],[75,18500],[100,23500],[150,34500],[250,54500],
+  [350,75500],[500,106500],[750,159500],[1000,195600]];
+const PREMIUM = [["3 oy",171000],["6 oy",231000],["1 yil",398000]];
 
-  const list = document.getElementById("list");
-  items.forEach((it, i) => {
-    const d = document.createElement("div");
-    d.className = "item";
-    d.innerHTML = "<div><b>💎 " + it.n + "</b><div class='price'>" +
-                  fmt(it.p) + " so'm</div></div>" +
-                  "<button class='buy' onclick='buy(" + i + ")'>Sotib olish</button>";
-    list.appendChild(d);
+const CATS = {
+  uc: { title:"PUBG UC", sub:"UC & PACKS", icon:"🎮", kind:"id", ph:"PUBG ID raqamingiz",
+        bg:"linear-gradient(160deg,#3a4a1f,#14180c)",
+        items: UC.map(([a,p]) => ({n:a+" UC", p})) },
+  stars: { title:"Telegram Stars", sub:"STARS", icon:"⭐", kind:"user", ph:"Telegram username (@ali123)",
+        bg:"linear-gradient(160deg,#5a3d0a,#1a1204)",
+        items: STARS.map(([a,p]) => ({n:a+" Stars", p})) },
+  premium: { title:"Telegram Premium", sub:"PREMIUM", icon:"👑", kind:"user", ph:"Telegram username (@ali123)",
+        bg:"linear-gradient(160deg,#4a2a7a,#140b24)",
+        items: PREMIUM.map(([a,p]) => ({n:a, p})) }
+};
+
+let view = "home", cat = null, sel = null, cart = [], saved = {};
+
+function go(v) { view = v; render(true); }
+function openCat(k) { cat = k; view = "cat"; render(true); }
+
+function render(top) {
+  const m = $("#main");
+  m.innerHTML = view === "home" ? homeH() : view === "cat" ? catH()
+              : view === "cart" ? cartH() : profH();
+  document.querySelectorAll(".nv").forEach(b =>
+    b.classList.toggle("on", b.dataset.v === (view === "cat" ? "home" : view)));
+  badge();
+  if (top) window.scrollTo(0, 0);
+}
+function badge() {
+  const b = $("#bd");
+  b.textContent = cart.length;
+  b.style.display = cart.length ? "block" : "none";
+}
+
+function homeH() {
+  let h = `<div class="top"><div class="ava">${esc(NAME[0].toUpperCase())}</div>
+    <div class="hi"><small>SALOM,</small><b>${esc(NAME)}</b></div></div>
+  <div class="links">
+    <button onclick="tg.openTelegramLink('https://t.me/krezvoid')">📢 Bizning kanal</button>
+    <button onclick="tg.openTelegramLink('https://t.me/uzbek_777_01')">🎧 Yordam</button>
+  </div>
+  <div class="banner"><small>⭐ MAXSUS</small><h2>N1 UC SERVICE ⚡</h2>
+    <p>Ahmadjon uc 24/7 ✅ Tez va ishonchli</p></div>
+  <h3>KATEGORIYALAR</h3><div class="cats">`;
+  for (const k in CATS) {
+    const c = CATS[k];
+    h += `<div class="cat" style="background:${c.bg}" onclick="openCat('${k}')">
+      <div class="em">${c.icon}</div><b>${c.title}</b><small>${c.sub}</small></div>`;
+  }
+  return h + "</div>";
+}
+
+function catH() {
+  const c = CATS[cat];
+  let h = `<div class="head"><button class="back" onclick="go('home')">←</button>
+    <h2>${c.icon} ${c.title}</h2></div><div class="grid">`;
+  c.items.forEach((it, i) => {
+    h += `<div class="pk" onclick="pick(${i})"><b>${it.n}</b><span>${fmt(it.p)}</span></div>`;
   });
+  return h + "</div>";
+}
 
-  function buy(i) {
-    const id = document.getElementById("pid").value.trim();
-    if (!/^[0-9]{5,15}$/.test(id)) {
-      tg.showAlert("Avval PUBG ID raqamingizni to'g'ri kiriting");
-      window.scrollTo(0, 0);
-      return;
-    }
-    tg.sendData(JSON.stringify({ n: items[i].n, p: items[i].p, id: id }));
-  }
-
-  // ---------- QOR ----------
-  const cv = document.getElementById("snow");
-  const c = cv.getContext("2d");
-  let W, H;
-  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  size();
-  addEventListener("resize", size);
-  const flakes = [];
-  for (let i = 0; i < 90; i++) {
-    flakes.push({ x: Math.random() * W, y: Math.random() * H,
-                  r: 1 + Math.random() * 3, s: 0.4 + Math.random() * 1.2,
-                  a: Math.random() * 6.28 });
-  }
-  function drawSnow() {
-    c.clearRect(0, 0, W, H);
-    c.fillStyle = "rgba(255,255,255,0.85)";
-    c.beginPath();
-    for (const f of flakes) {
-      f.y += f.s;
-      f.a += 0.01;
-      f.x += Math.sin(f.a) * 0.5;
-      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-      if (f.x > W + 5) f.x = -5;
-      if (f.x < -5) f.x = W + 5;
-      c.moveTo(f.x + f.r, f.y);
-      c.arc(f.x, f.y, f.r, 0, 6.283);
-    }
-    c.fill();
-    requestAnimationFrame(drawSnow);
-  }
-  drawSnow();
-
-  // ---------- JINGLE BELLS ----------
-  const FREQ = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.0 };
-  const A = "E:1 E:1 E:2 E:1 E:1 E:2 E:1 G:1 C:1.5 D:.5 E:4";
-  const B1 = "F:1 F:1 F:1.5 F:.5 F:1 E:1 E:1 E:.5 E:.5 D:1 D:1 E:1 D:1 G:4";
-  const B2 = "F:1 F:1 F:1.5 F:.5 F:1 E:1 E:1 E:.5 E:.5 G:1 G:1 F:1 D:1 C:4";
-  const TUNE = [A, B1, A, B2].join(" ").split(" ");
-  const BEAT = 0.28;
-
-  let ctx, master, on = false, nextLoop = 0;
-  const btn = document.getElementById("music");
-
-  function note(f, t, d) {
-    [[f, 0.5], [f * 2, 0.18]].forEach(([fr, vol]) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = "sine";
-      o.frequency.value = fr;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.35);
-      o.connect(g);
-      g.connect(master);
-      o.start(t);
-      o.stop(t + d + 0.4);
-    });
-  }
-
-  function playTune(t0) {
-    let t = t0;
-    TUNE.forEach(s => {
-      const p = s.split(":");
-      const d = parseFloat(p[1]) * BEAT;
-      note(FREQ[p[0]] * 2, t, d);
-      t += d;
-    });
-    return t;
-  }
-
-  setInterval(() => {
-    if (!on || !ctx) return;
-    if (ctx.currentTime >= nextLoop - 1) {
-      nextLoop = playTune(Math.max(ctx.currentTime + 0.1, nextLoop)) + 2;
-    }
-  }, 500);
-
-  function startMusic() {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain();
-      master.gain.value = 0.25;
-      master.connect(ctx.destination);
-    }
-    ctx.resume();
-    on = true;
-    btn.textContent = "🔔";
-  }
-  function stopMusic() {
-    on = false;
-    if (ctx) ctx.suspend();
-    btn.textContent = "🔕";
-  }
-
-  btn.addEventListener("click", () => { on ? stopMusic() : startMusic(); });
-
-  function firstTap(e) {
-    if (e.target.closest && e.target.closest("#music")) return;
-    if (!on && !ctx) startMusic();
-    document.removeEventListener("touchstart", firstTap);
-    document.removeEventListener("click", firstTap);
-  }
-  document.addEventListener("touchstart", firstTap);
-  document.addEventListener("click", firstTap);
-
-  document.addEventListener("visibilitychange", () => {
-    if (!ctx) return;
-    if (document.hidden) ctx.suspend();
-    else if (on) ctx.resume();
+function cartH() {
+  let h = `<div class="head"><h2>🛒 Savat</h2></div>`;
+  if (!cart.length) return h + `<div class="empty">Savat hozircha bo'sh</div>`;
+  let total = 0;
+  cart.forEach((x, i) => {
+    total += x.p;
+    h += `<div class="ci"><div><b>${CATS[x.c].icon} ${esc(x.n)}</b>
+      <small>${CATS[x.c].kind === "id" ? "PUBG ID" : "Username"}: ${esc(x.t)}</small>
+      <small class="gold">${fmt(x.p)} so'm</small></div>
+      <button class="x" onclick="del(${i})">✕</button></div>`;
   });
+  return h + `<div class="tot"><span>Jami:</span><b class="gold">${fmt(total)} so'm</b></div>
+    <button class="big" onclick="sendOrder(cart)">✅ Buyurtma berish</button>`;
+}
+
+function profH() {
+  return `<div class="head"><h2>👤 Profil</h2></div>
+  <div class="ci"><div><b>${esc(NAME)}</b>
+    <small>Telegram ID: ${U.id || "-"}</small></div><div class="ava">${esc(NAME[0].toUpperCase())}</div></div>
+  <div class="ci"><div><b>💰 Balans va buyurtmalar tarixi</b><small>Tez orada qo'shiladi</small></div></div>
+  <div class="links">
+    <button onclick="tg.openTelegramLink('https://t.me/krezvoid')">📢 Kanal</button>
+    <button onclick="tg.openTelegramLink('https://t.me/uzbek_777_01')">🎧 Yordam</button>
+  </div>`;
+}
+
+function pick(i) {
+  const c = CATS[cat], it = c.items[i];
+  sel = { c: cat, n: it.n, p: it.p };
+  $("#sn").textContent = c.icon + " " + it.n;
+  $("#sp").textContent = fmt(it.p) + " so'm";
+  const f = $("#tf");
+  f.placeholder = c.ph;
+  f.inputMode = c.kind === "id" ? "numeric" : "text";
+  f.value = saved[cat] || "";
+  $("#bg").style.display = "block";
+}
+function closeSheet() { $("#bg").style.display = "none"; }
+
+function target() {
+  const k = CATS[sel.c].kind;
+  let v = $("#tf").value.trim();
+  if (k === "id") {
+    if (!/^[0-9]{5,15}$/.test(v)) { tg.showAlert("PUBG ID ni to'g'ri kiriting"); return null; }
+  } else {
+    v = v.replace(/^@/, "");
+    if (!/^[A-Za-z0-9_]{5,32}$/.test(v)) {
+      tg.showAlert("Telegram username ni to'g'ri kiriting (masalan @ali123)"); return null;
+    }
+    v = "@" + v;
+  }
+  saved[sel.c] = v;
+  return v;
+}
+
+function addCart() {
+  const t = target();
+  if (!t) return;
+  if (cart.length >= 20) { tg.showAlert("Savat to'ldi (20 ta)"); return; }
+  cart.push({ c: sel.c, n: sel.n, p: sel.p, t });
+  closeSheet(); badge();
+  const el = $("#toast");
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 1400);
+}
+function buyNow() {
+  const t = target();
+  if (!t) return;
+  sendOrder([{ c: sel.c, n: sel.n, p: sel.p, t }]);
+}
+function del(i) { cart.splice(i, 1); render(false); }
+function sendOrder(list) {
+  tg.sendData(JSON.stringify({ items: list.map(x => ({ c: x.c, n: x.n, p: x.p, t: x.t })) }));
+}
+
+render(true);
 </script>
 </body>
- </html>
+     </html>
