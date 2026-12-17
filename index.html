@@ -100,7 +100,9 @@ const tg = Telegram.WebApp;
 tg.ready(); tg.expand();
 try { tg.setHeaderColor("#0b0f1e"); tg.setBackgroundColor("#0b0f1e"); } catch (e) {}
 
-const U = (tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+const Q = new URLSearchParams(location.search);
+const U0 = (tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+const U = { id: Q.get("id") || U0.id, first_name: Q.get("n") || U0.first_name };
 const NAME = U.first_name || "Mijoz";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -253,4 +255,4 @@ function sendOrder(list) {
 render(true);
 </script>
 </body>
-     </html>
+ </html>
